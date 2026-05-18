@@ -30,17 +30,26 @@ public class PanelDetallesRestaurante extends JPanel
 
     public PanelDetallesRestaurante( )
     {
-        // Configura la etiqueta para el nombre
-        // TODO completar el constructor
+    	setLayout( new GridLayout( 3, 1 ) );
 
-        // Configura la etiqueta para la calificación
-        // TODO completar el constructor
+        JPanel filaNombre = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        filaNombre.add( new JLabel( "Nombre: " ) );
+        labNombre = new JLabel( "" );
+        filaNombre.add( labNombre );
+        add( filaNombre );
 
-        // Configura el checkbox para indicar si ya se visitaó o no el restaurante
-        // TODO completar el constructor
+        JPanel filaCalif = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        filaCalif.add( new JLabel( "Calificación: " ) );
+        labCalificacion = new JLabel( );
+        filaCalif.add( labCalificacion );
+        add( filaCalif );
 
-        // Organiza los elementos en la venta
-        // TODO completar el constructor
+        JPanel filaVisitado = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        filaVisitado.add( new JLabel( "Visitado: " ) );
+        chkVisitado = new JCheckBox( );
+        chkVisitado.setEnabled( false );
+        filaVisitado.add( chkVisitado );
+        add( filaVisitado );
     }
 
     /**
@@ -51,7 +60,9 @@ public class PanelDetallesRestaurante extends JPanel
      */
     private void actualizarRestaurante( String nombre, int calificacion, boolean visitado )
     {
-     // TODO completar actualizarRestaurante
+    	labNombre.setText( nombre );
+        labCalificacion.setIcon( buscarIconoCalificacion( calificacion ) );
+        chkVisitado.setSelected( visitado );
     }
 
     /**
@@ -59,8 +70,8 @@ public class PanelDetallesRestaurante extends JPanel
      * @param r El restaurante que se debe mostrar
      */
     public void actualizarRestaurante( Restaurante r )
-    {
-        this.actualizarRestaurante( r.getNombre( ), r.getCalificacion( ), r.isVisitado( ) );
+    {	if(r!=null)
+        	this.actualizarRestaurante( r.getNombre( ), r.getCalificacion( ), r.isVisitado( ) );
     }
 
     /**

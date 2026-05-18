@@ -28,18 +28,28 @@ public class PanelEditarRestaurante extends JPanel
 
     public PanelEditarRestaurante( )
     {
-        // Crea el campo para el nombre con una etiqueta al frente
-        // TODO completar
+    	setLayout( new GridLayout( 3, 1 ) );
 
-        // Crea el selector para la calificación con una etiqueta al frente
-        // TODO completar
+        // Nombre
+        JPanel filaNombre = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        filaNombre.add( new JLabel( "Nombre" ) );
+        txtNombre = new JTextField( 18 );
+        filaNombre.add( txtNombre );
+        add( filaNombre );
 
-        // Crea el selector para indicar si ya ha sido visitado, con una etiqueta al frente
-        // TODO completar
+        // Calificación
+        JPanel filaCalif = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        filaCalif.add( new JLabel( "Calificación" ) );
+        cbbCalificacion = new JComboBox<>( new String[]{ "1", "2", "3", "4", "5" } );
+        filaCalif.add( cbbCalificacion );
+        add( filaCalif );
 
-        // Agregar todos los elementos al panel
-        // TODO completar
-
+        // Visitado
+        JPanel filaVisitado = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
+        filaVisitado.add( new JLabel( "Visitado" ) );
+        cbbVisitado = new JComboBox<>( new String[]{ "Sí", "No" } );
+        filaVisitado.add( cbbVisitado );
+        add( filaVisitado );
     }
 
     /**
@@ -48,8 +58,7 @@ public class PanelEditarRestaurante extends JPanel
      */
     public boolean getVisitado( )
     {
-        // TODO completar
-        return false;
+    	return "Sí".equals( cbbVisitado.getSelectedItem( ) );
     }
 
     /**
@@ -68,7 +77,6 @@ public class PanelEditarRestaurante extends JPanel
      */
     public String getNombre( )
     {
-        // TODO completar
-        return "";
+        return txtNombre.getText();
     }
 }

@@ -1,6 +1,7 @@
 package uniandes.dpoo.swing.interfaz.mapa;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -50,13 +51,31 @@ public class VentanaMapa extends JFrame implements ActionListener
     {
         this.ventanaPrincipal = ventanaPrincipal;
 
-        // Agrega el panel donde se muestra el mapa
-        // TODO completar
+        setLayout( new BorderLayout( ) );
 
-        // Agrega el panel con los RadioButtons y los configura
-        // TODO completar
+        panelMapa = new PanelMapaVisualizar( );
+        panelMapa.actualizarMapa( restaurantes );
+        add( panelMapa, BorderLayout.CENTER );
 
-        // Termina de configurar la ventana y la muestra
+        JPanel panelRadios = new JPanel( new FlowLayout( ) );
+        ButtonGroup grupo = new ButtonGroup( );
+
+        radioTodos = new JRadioButton( "Todos" );
+        radioTodos.setActionCommand( TODOS );
+        radioTodos.addActionListener( this );
+        radioTodos.setSelected( true );
+        grupo.add( radioTodos );
+        panelRadios.add( radioTodos );
+
+        radioVisitados = new JRadioButton( "Visitados" );
+        radioVisitados.setActionCommand( VISITADOS );
+        radioVisitados.addActionListener( this );
+        grupo.add( radioVisitados );
+        panelRadios.add( radioVisitados );
+
+        add( panelRadios, BorderLayout.SOUTH );
+        setTitle( "Mapa de restaurantes" );
+
         pack( );
         setResizable( false );
         setDefaultCloseOperation( DISPOSE_ON_CLOSE );

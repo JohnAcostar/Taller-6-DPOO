@@ -67,7 +67,8 @@ public class PanelLista extends JPanel implements ListSelectionListener
             if( !dataModel.contains( q ) )
                 nuevosRestaurantes.add( q );
         }
-        dataModel.addAll( nuevosRestaurantes );
+        for( Restaurante r : nuevosRestaurantes )
+            dataModel.addElement( r );
     }
 
     @Override
